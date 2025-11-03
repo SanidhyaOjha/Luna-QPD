@@ -9,6 +9,9 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclpy REQUIRED)
+# find_package(ros2_control REQUIRED)
+find_package(ros_gz_sim REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
 
 ament_export_dependencies(rclcpp rclpy)
 # uncomment the following section in order to fill in
@@ -23,7 +26,13 @@ install(
 install(PROGRAMS 
   python/joint_states_modifier/joint_publisher.py
   python/joint_states_modifier/control_publisher.py
+  python/joint_states_modifier/gazebo_joint_states_modifier.py
   DESTINATION lib/${PROJECT_NAME}
 )
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "interfaces/msg/SingleLegJointState.msg"
+)
+
 
 ament_package()

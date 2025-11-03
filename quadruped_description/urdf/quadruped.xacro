@@ -35,9 +35,9 @@
       <inertial>
         <mass value="0.0359" />
         <origin xyz="0 0 ${(- femur_length / 2) + 0.005}" rpy="0 0 0" />
-        <inertia ixx="42.15e-6" ixy="0.68e-6" ixz="0"
-                iyy="1.84e-6" iyz="0"
-                izz="41.8e-6" />
+        <inertia ixx="41.8e-6" ixy="0" ixz="0"
+                iyy="42.15e-6" iyz="0.68e-6"
+                izz="1.84e-6" />
       </inertial>
     </link>
     <link name="${prefix}_left_tibia_inner_link">
@@ -57,16 +57,17 @@
       <inertial>
         <mass value="0.0124" />
         <origin xyz="${-((- tibia_length / 2) + 0.005)} -0.01 0" rpy="0 ${pi / 2} 0" />
-        <inertia ixx="21.59e-6" ixy="0.574e-6" ixz="0.669e-6"
-                iyy="13.09e-6" iyz="1.016e-6"
-                izz="8.82e-6" />
+        <inertia ixx="8.82e-6" ixy="0.669e-6" ixz="1.016e-6"
+                iyy="21.59e-6" iyz="0.574e-6"
+                izz="13.09e-6" />
       </inertial>
     </link>
-    <joint name="${prefix}_left_femur_tibia_joint" type="continuous">
+    <joint name="${prefix}_left_femur_tibia_joint" type="revolute">
       <parent link="${prefix}_left_femur_link" />
       <child link="${prefix}_left_tibia_inner_link" />
       <origin xyz="0 0.01 -0.1" rpy="0 0 0" />
       <axis xyz="0 1 0" />
+      <limit lower="${-1.0 * femur_tibia_initial_angle}" upper="${pi / 2}" effort="0.06" velocity="0.5" />
     </joint>
     <link name="${prefix}_left_tibia_outer_link">
       <visual>
@@ -83,18 +84,19 @@
         <origin xyz="${-((- tibia_length / 2) + 0.005)} 0 0" rpy="0 ${pi / 2} 0" /><material name="gray" />
       </collision>
       <inertial>
-        <mass value="0.0106" />
+        <mass value="0.0124" />
         <origin xyz="${-((- tibia_length / 2) + 0.005)} 0 0" rpy="0 ${pi / 2} 0" />
-        <inertia ixx="16.1e-6" ixy="0.327e-6" ixz="0.42e-6"
-                iyy="10.18e-6" iyz="7.47e-6"
-                izz="6.165e-6" />
+        <inertia ixx="6.165e-6" ixy="0.42e-6" ixz="7.47e-6"
+                iyy="18.1e-6" iyz="0.327e-6"
+                izz="14.18e-6" />
       </inertial>
     </link>
-    <joint name="${prefix}_left_femur_outer_tibia_joint" type="continuous">
+    <joint name="${prefix}_left_femur_outer_tibia_joint" type="revolute">
       <parent link="${prefix}_left_femur_link" />
       <child link="${prefix}_left_tibia_outer_link" />
       <origin xyz="0 0.01 -0.1" rpy="0 0 0" />
       <axis xyz="0 1 0" />
+      <limit lower="${-1.0 * femur_tibia_initial_angle}" upper="${pi / 2}" effort="0.06" velocity="0.5" />
       <!-- <mimic joint="${prefix}_left_femur_tibia_joint" multiplier="1.0" offset="0.0" /> -->
     </joint>
     <!-- <joint name="${prefix}_left_tibia_joint" type="fixed">
@@ -103,25 +105,25 @@
       <origin xyz="0 0 0" rpy="0 0 0" />
     </joint> -->
     <link name="${prefix}_left_foot_link">
-    <visual>
-      <geometry>
-        <mesh filename="file://$(find quadruped_description)/meshes/leg_left_foot.stl" scale="0.001 0.001 0.001" />
-      </geometry>
-      <origin xyz="-0.075 0 -0.065" rpy="0 0 ${pi / 2}" />
-    </visual>
-    <collision>
-      <geometry>
-        <sphere radius="${foot_radius}" />
-      </geometry>
-      <origin xyz="0 -0.005 0" rpy="0 0 0" /><material name="gray" />
-    </collision>
-    <inertial>
-      <mass value="0.00524" />
-      <origin xyz="0 -0.005 0" rpy="0 0 0" />
-      <inertia ixx="0.386e-6" ixy="0e-6" ixz="0e-6"
-              iyy="0.477e-6" iyz="0.005e-6"
-              izz="0.251e-6" />
-    </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="file://$(find quadruped_description)/meshes/leg_left_foot.stl" scale="0.001 0.001 0.001" />
+        </geometry>
+        <origin xyz="-0.075 0 -0.065" rpy="0 0 ${pi / 2}" />
+      </visual>
+      <collision>
+        <geometry>
+          <sphere radius="${foot_radius}" />
+        </geometry>
+        <origin xyz="0 -0.005 0" rpy="0 0 0" /><material name="gray" />
+      </collision>
+      <inertial>
+        <mass value="0.00524" />
+        <origin xyz="0 -0.005 0" rpy="0 0 0" />
+        <inertia ixx="0.251e-6" ixy="0e-6" ixz="0.005e-6"
+                iyy="0.386e-6" iyz="0e-6"
+                izz="0.477e-6" />
+      </inertial>
     </link>
     <joint name="${prefix}_left_tibia_foot_joint" type="fixed">
       <parent link="${prefix}_left_tibia_inner_link" />
@@ -144,9 +146,9 @@
       <inertial>
         <mass value="0.00465" />
         <origin xyz="0.009 0 0.009" rpy="${pi/2} 0 0" />
-        <inertia ixx="0.695e-6" ixy="0.012e-6" ixz="0.006e-6"
-                iyy="0.574e-6" iyz="0.005e-6"
-                izz="1.24e-6" />
+        <inertia ixx="0.574e-6" ixy="0.005e-6" ixz="0.006e-6"
+                iyy="1.24e-6" iyz="0.006e-6"
+                izz="0.695e-6" />
       </inertial>
     </link>
     <link name="${prefix}_left_motor_connect_link">
@@ -162,7 +164,13 @@
         </geometry>
         <origin xyz="0 0 0" rpy="0 0 0" />
       </collision>
-      <xacro:sphere_inertia m="0.5" r="${foot_radius}" o_xyz="0 0 0" o_rpy="0 0 0" />
+      <inertial>
+        <mass value="0.00524" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <inertia ixx="0.006e-6" ixy="0e-6" ixz="0.001e-6"
+                iyy="0.059e-6" iyz="0e-6"
+                izz="0.063e-6" />
+      </inertial>
     </link>
     <link name="${prefix}_left_motor_extension_link">
       <visual>
@@ -177,7 +185,13 @@
         </geometry>
         <origin xyz="-0.014 0 0" rpy="0 ${pi/2} 0" />
       </collision>
-      <xacro:cylinder_inertia m="0.5" r="${extension_radius}" l="0.028" o_xyz="-0.014 0 0" o_rpy="0 ${pi/2} 0" />
+      <inertial>
+        <mass value="0.001" />
+        <origin xyz="-0.014 0 0" rpy="0 ${pi/2} 0" />
+        <inertia ixx="0.018e-6" ixy="0.0005e-6" ixz="0"
+                iyy="0.068e-6" iyz="0e-6"
+                izz="0.0846e-6" />
+      </inertial>
     </link>
     <joint name="${prefix}_left_motor_connect_extension_joint" type="fixed">
       <parent link="${prefix}_left_motor_connect_link" />
@@ -197,13 +211,20 @@
         </geometry>
         <origin xyz="0.014 0 0" rpy="0 ${pi/2} 0" />
       </collision>
-      <xacro:cylinder_inertia m="0.5" r="${link_radius}" l="0.028" o_xyz="0.014 0 0" o_rpy="0 ${pi/2} 0" />
+      <inertial>
+        <mass value="0.0014" />
+        <origin xyz="0.014 0 0" rpy="0 ${pi/2} 0" />
+        <inertia ixx="0.180e-6" ixy="0e-6" ixz="0"
+                iyy="0.185e-6" iyz="0e-6"
+                izz="0.0103e-6" />
+      </inertial>
     </link>
-    <joint name="${prefix}_left_motor_extension_28mm_link_joint" type="continuous">
+    <joint name="${prefix}_left_motor_extension_28mm_link_joint" type="revolute">
       <parent link="${prefix}_left_motor_extension_link" />
       <child link="${prefix}_left_28mm_link" />
       <origin xyz="-0.0244 0 0" rpy="0 ${pi/2} 0" />
       <axis xyz="0 1 0" />
+      <limit lower="${motor_extension_28mm_link_initial_angle}" upper="${pi / 2}" effort="0.02" velocity="0.5" />
     </joint>
     <link name="${prefix}_left_100mm_link">
       <visual>
@@ -218,13 +239,20 @@
         </geometry>
         <origin xyz="0.05 0 0" rpy="0 ${pi/2} 0" />
       </collision>
-      <xacro:cylinder_inertia m="0.5" r="${link_radius}" l="0.1" o_xyz="0.05 0 0" o_rpy="0 ${pi/2} 0" />
+      <inertial>
+        <mass value="0.0034" />
+        <origin xyz="0.05 0 0" rpy="0 ${pi/2} 0" />
+        <inertia ixx="1.019e-6" ixy="0e-6" ixz="0"
+                iyy="3.798e-6" iyz="0e-6"
+                izz="3.01e-6" />
+      </inertial>
     </link>
-    <joint name="${prefix}_left_shoulder_disk_100mm_link_joint" type="continuous">
+    <joint name="${prefix}_left_shoulder_disk_100mm_link_joint" type="revolute">
       <parent link="${prefix}_left_shoulder_blade_link" />
       <child link="${prefix}_left_100mm_link" />
       <origin xyz="0 0 0.0275" rpy="0 ${5*pi/6} 0" />
       <axis xyz="0 1 0" />
+      <limit lower="${shoulder_disk_100mm_link_initial_angle}" upper="${pi / 2}" effort="0.02" velocity="0.5" />
     </joint>
   </xacro:macro>
 
@@ -243,8 +271,13 @@
         </geometry>
         <origin xyz="0 0 ${(- femur_length / 2) + 0.005}" rpy="0 0 0" /><material name="gray" />
       </collision>
-      <xacro:cylinder_inertia m="1.0" r="${femur_radius}" l="${femur_length}"
-        o_xyz="0 0 ${(- femur_length / 2) - 0.005}" o_rpy="0 0 0" />
+      <inertial>
+      <mass value="0.0359" />
+      <origin xyz="0 0 ${(- femur_length / 2) - 0.005}" rpy="0 0 0" />
+      <inertia ixx="41.8e-6" ixy="0" ixz="0"
+              iyy="42.15e-6" iyz="0.68e-6"
+              izz="1.84e-6" />
+      </inertial>
     </link>
     <link name="${prefix}_right_tibia_inner_link">
       <visual>
@@ -260,14 +293,20 @@
         </geometry>
         <origin xyz="${-((- tibia_length / 2) + 0.005)} 0 0" rpy="0 ${pi / 2} 0" /><material name="gray" />
       </collision>
-      <xacro:cylinder_inertia m="1.0" r="${tibia_radius}" l="${tibia_length}"
-        o_xyz="${-((- tibia_length / 2) + 0.005)} 0 0" o_rpy="0 ${pi / 2} 0" />
+      <inertial>
+        <mass value="0.0124" />
+        <origin xyz="${-((- tibia_length / 2) + 0.005)} 0 0" rpy="0 ${pi / 2} 0" />
+        <inertia ixx="8.82e-6" ixy="0.669e-6" ixz="1.016e-6"
+                iyy="21.59e-6" iyz="0.574e-6"
+                izz="13.09e-6" />
+      </inertial>
     </link>
-    <joint name="${prefix}_right_femur_tibia_joint" type="continuous">
+    <joint name="${prefix}_right_femur_tibia_joint" type="revolute">
       <parent link="${prefix}_right_femur_link" />
       <child link="${prefix}_right_tibia_inner_link" />
       <origin xyz="0 -0.01 -0.1" rpy="0 0 0" />
       <axis xyz="0 1 0" />
+      <limit lower="${-1.0 * femur_tibia_initial_angle}" upper="${pi / 2}" effort="0.06" velocity="0.5" />
     </joint>
     <link name="${prefix}_right_tibia_outer_link">
       <visual>
@@ -283,14 +322,20 @@
         </geometry>
         <origin xyz="${-((- tibia_length / 2) + 0.005)} 0.01 0" rpy="0 ${pi / 2} 0" /><material name="gray" />
       </collision>
-      <xacro:cylinder_inertia m="1.0" r="${tibia_radius}" l="${tibia_length}"
-        o_xyz="${-((- tibia_length / 2) + 0.005)} 0.01 0" o_rpy="0 ${pi / 2} 0" />
+      <inertial>
+        <mass value="0.106" />
+        <origin xyz="${-((- tibia_length / 2) + 0.005)} 0.01 0" rpy="0 ${pi / 2} 0" />
+        <inertia ixx="6.165e-6" ixy="0.42e-6" ixz="7.47e-6"
+                iyy="18.1e-6" iyz="0.327e-6"
+                izz="14.18e-6" />
+      </inertial>
     </link>
-    <joint name="${prefix}_right_femur_outer_tibia_joint" type="continuous">
+    <joint name="${prefix}_right_femur_outer_tibia_joint" type="revolute">
       <parent link="${prefix}_right_femur_link" />
       <child link="${prefix}_right_tibia_outer_link" />
       <origin xyz="0 -0.01 -0.1" rpy="0 0 0" />
       <axis xyz="0 1 0" />
+      <limit lower="${-1.0 * femur_tibia_initial_angle}" upper="${pi / 2}" effort="0.06" velocity="0.5" />
       <!-- <mimic joint="${prefix}_right_femur_tibia_joint" multiplier="1.0" offset="0.0" /> -->
     </joint>
     <!-- <joint name="${prefix}_left_tibia_joint" type="fixed">
@@ -311,7 +356,13 @@
         </geometry>
         <origin xyz="0 -0.005 0" rpy="0 0 0" /><material name="gray" />
       </collision>
-      <xacro:sphere_inertia m="0.5" r="${foot_radius}" o_xyz="0 -0.005 0" o_rpy="0 0 0" />
+      <inertial>
+        <mass value="0.00524" />
+        <origin xyz="0 -0.005 0" rpy="0 0 0" />
+        <inertia ixx="0.251e-6" ixy="0e-6" ixz="0.005e-6"
+                iyy="0.386e-6" iyz="0e-6"
+                izz="0.477e-6" />
+      </inertial>
     </link>
     <joint name="${prefix}_right_tibia_foot_joint" type="fixed">
       <parent link="${prefix}_right_tibia_inner_link" />
@@ -331,7 +382,13 @@
         </geometry>
         <origin xyz="0.009 0 0.009" rpy="${pi / 2} 0 0" />
       </collision>
-      <xacro:cylinder_inertia m="0.5" r="${shoulder_disk_radius}" l="${shoulder_disk_length}" o_xyz="0.009 0 0.009" o_rpy="${pi/2} 0 0" />
+      <inertial>
+        <mass value="0.00465" />
+        <origin xyz="0.009 0 0.009" rpy="${pi/2} 0 0" />
+        <inertia ixx="0.574e-6" ixy="0.005e-6" ixz="0.006e-6"
+                iyy="1.24e-6" iyz="0.006e-6"
+                izz="0.695e-6" />
+      </inertial>
     </link>
     <link name="${prefix}_right_motor_connect_link">
       <visual>
@@ -346,7 +403,13 @@
         </geometry>
         <origin xyz="0 0 0" rpy="0 0 0" />
       </collision>
-      <xacro:sphere_inertia m="0.5" r="${foot_radius}" o_xyz="0 0 0" o_rpy="0 0 0" />
+      <inertial>
+        <mass value="0.00524" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <inertia ixx="0.006e-6" ixy="0e-6" ixz="0.001e-6"
+                iyy="0.059e-6" iyz="0e-6"
+                izz="0.063e-6" />
+      </inertial>
     </link>
     <link name="${prefix}_right_motor_extension_link">
       <visual>
@@ -361,7 +424,13 @@
         </geometry>
         <origin xyz="-0.014 0 0" rpy="0 ${pi/2} 0" />
       </collision>
-      <xacro:cylinder_inertia m="0.5" r="${extension_radius}" l="0.028" o_xyz="-0.014 0 0" o_rpy="0 ${pi/2} 0" />
+      <inertial>
+        <mass value="0.001" />
+        <origin xyz="-0.014 0 0" rpy="0 ${pi/2} 0" />
+        <inertia ixx="0.018e-6" ixy="0.0005e-6" ixz="0"
+                iyy="0.068e-6" iyz="0e-6"
+                izz="0.0846e-6" />
+      </inertial>
     </link>
     <joint name="${prefix}_right_motor_connect_extension_joint" type="fixed">
       <parent link="${prefix}_right_motor_connect_link" />
@@ -381,13 +450,20 @@
         </geometry>
         <origin xyz="0.014 0 0" rpy="0 ${pi/2} 0" />
       </collision>
-      <xacro:cylinder_inertia m="0.5" r="${link_radius}" l="0.028" o_xyz="0.014 0 0" o_rpy="0 ${pi/2} 0" />
+      <inertial>
+        <mass value="0.0014" />
+        <origin xyz="0.014 0 0" rpy="0 ${pi/2} 0" />
+        <inertia ixx="0.180e-6" ixy="0e-6" ixz="0"
+                iyy="0.185e-6" iyz="0e-6"
+                izz="0.0103e-6" />
+      </inertial>
     </link>
-    <joint name="${prefix}_right_motor_extension_28mm_link_joint" type="continuous">
+    <joint name="${prefix}_right_motor_extension_28mm_link_joint" type="revolute">
       <parent link="${prefix}_right_motor_extension_link" />
       <child link="${prefix}_right_28mm_link" />
       <origin xyz="-0.0244 0 0" rpy="0 ${pi/2} 0" />
       <axis xyz="0 1 0" />
+      <limit lower="${motor_extension_28mm_link_initial_angle}" upper="${pi / 2}" effort="0.02" velocity="0.5" />
     </joint>
     <link name="${prefix}_right_100mm_link">
       <visual>
@@ -402,13 +478,20 @@
         </geometry>
         <origin xyz="0.05 0 0" rpy="0 ${pi/2} 0" />
       </collision>
-      <xacro:cylinder_inertia m="0.5" r="${link_radius}" l="0.1" o_xyz="0.05 0 0" o_rpy="0 ${pi/2} 0" />
+      <inertial>
+        <mass value="0.0034" />
+        <origin xyz="0.05 0 0" rpy="0 ${pi/2} 0" />
+        <inertia ixx="1.019e-6" ixy="0e-6" ixz="0"
+                iyy="3.798e-6" iyz="0e-6"
+                izz="3.01e-6" />
+      </inertial>
     </link>
-    <joint name="${prefix}_right_shoulder_disk_100mm_link_joint" type="continuous">
+    <joint name="${prefix}_right_shoulder_disk_100mm_link_joint" type="revolute">
       <parent link="${prefix}_right_shoulder_blade_link" />
       <child link="${prefix}_right_100mm_link" />
       <origin xyz="0 0 0.0275" rpy="0 ${5*pi/6} 0" />
       <axis xyz="0 1 0" />
+      <limit lower="${shoulder_disk_100mm_link_initial_angle}" upper="${pi / 2}" effort="0.02" velocity="0.5" />
     </joint>
   </xacro:macro>
 
@@ -427,94 +510,317 @@
       </geometry>
       <origin xyz="0 0 ${base_height / 2.0}" rpy="0 0 0" />
     </collision>
-    <xacro:box_inertia m="5.0" x="${base_length}" y="${base_width}" z="${base_height}" 
+    <xacro:box_inertia m="2.0" x="${base_length}" y="${base_width}" z="${base_height}" 
       o_xyz="0 0 ${base_height / 2.0}" o_rpy="0 0 0" /> 
   </link>
 
   <xacro:leg_assem_left prefix="rear" />
-  <joint name="rear_left_leg_joint" type="continuous">
+  <joint name="rear_left_leg_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_left_femur_link" />
     <origin xyz="${-base_length / 4.0} ${base_width / 2.0} 0" rpy="0 ${pi / 4.0} 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
-  <joint name="rear_left_shoulder_disk_base_joint" type="continuous">
+  <joint name="rear_left_shoulder_disk_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_left_shoulder_blade_link" />
     <origin xyz="${-base_length / 4.0} ${base_width / 2.0} 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
-  <joint name="rear_left_motor_connect_base_joint" type="continuous">
+  <joint name="rear_left_motor_connect_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_left_motor_connect_link" />
     <origin xyz="${(-base_length / 4.0) + (motor_femur_offset_x)} ${base_width / 2.0} -0.02" rpy="0 0 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
 
   <xacro:leg_assem_left prefix="front" />
-  <joint name="front_left_leg_joint" type="continuous">
+  <joint name="front_left_leg_joint" type="revolute">
     <parent link="base_link" />
     <child link="front_left_femur_link" />
     <origin xyz="${base_length / 4.0} ${base_width / 2.0} 0" rpy="0 ${pi / 4.0} 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
-  <joint name="front_left_shoulder_disk_base_joint" type="continuous">
+  <joint name="front_left_shoulder_disk_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="front_left_shoulder_blade_link" />
     <origin xyz="${base_length / 4.0} ${base_width / 2.0} 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
-  <joint name="front_left_motor_connect_base_joint" type="continuous">
+  <joint name="front_left_motor_connect_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="front_left_motor_connect_link" />
     <origin xyz="${(base_length / 4.0) + (motor_femur_offset_x)} ${base_width / 2.0} -0.02" rpy="0 0 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
 
   <xacro:leg_assem_right prefix="rear" />
-  <joint name="rear_right_leg_joint" type="continuous">
+  <joint name="rear_right_leg_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_right_femur_link" />
     <origin xyz="${-base_length / 4.0} ${-base_width / 2.0} 0" rpy="0 ${pi / 4.0} 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
-  <joint name="rear_right_shoulder_disk_base_joint" type="continuous">
+  <joint name="rear_right_shoulder_disk_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_right_shoulder_blade_link" />
     <origin xyz="${-base_length / 4.0} ${-base_width / 2.0} 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
-  <joint name="rear_right_motor_connect_base_joint" type="continuous">
+  <joint name="rear_right_motor_connect_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_right_motor_connect_link" />
     <origin xyz="${(-base_length / 4.0) + (motor_femur_offset_x)} ${-base_width / 2.0} -0.02" rpy="0 0 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
 
   <xacro:leg_assem_right prefix="front" />
-  <joint name="front_right_leg_joint" type="continuous">
+  <joint name="front_right_leg_joint" type="revolute">
     <parent link="base_link" />
     <child link="front_right_femur_link" />
     <origin xyz="${base_length / 4.0} ${-base_width / 2.0} 0" rpy="0 ${pi / 4.0} 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
-  <joint name="front_right_shoulder_disk_base_joint" type="continuous">
+  <joint name="front_right_shoulder_disk_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="front_right_shoulder_blade_link" />
     <origin xyz="${base_length / 4.0} ${-base_width / 2.0} 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
-  <joint name="front_right_motor_connect_base_joint" type="continuous">
+  <joint name="front_right_motor_connect_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="front_right_motor_connect_link" />
     <origin xyz="${(base_length / 4.0) + (motor_femur_offset_x)} ${-base_width / 2.0} -0.02" rpy="0 0 0" />
     <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="0.1" velocity="0.5" />
   </joint>
 
-  <link name="base_footprint" />
+  <!-- <link name="base_footprint" />
   <joint name="base_joint" type="fixed">
     <parent link="base_footprint" />
     <child link="base_link" />
     <origin xyz="0 0 0.1" rpy="0 0 0" />
-  </joint>
+  </joint> -->
+
+  <ros2_control name="quadruped_controller" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+
+    <joint name="front_left_leg_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="front_right_leg_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_left_leg_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_right_leg_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="front_left_femur_tibia_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="front_right_femur_tibia_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_left_femur_tibia_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_right_femur_tibia_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="front_left_femur_outer_tibia_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="front_right_femur_outer_tibia_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_left_femur_outer_tibia_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_right_femur_outer_tibia_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="front_left_motor_extension_28mm_link_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="front_right_motor_extension_28mm_link_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_left_motor_extension_28mm_link_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_right_motor_extension_28mm_link_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="front_left_shoulder_disk_100mm_link_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="front_right_shoulder_disk_100mm_link_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_left_shoulder_disk_100mm_link_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_right_shoulder_disk_100mm_link_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="front_left_shoulder_disk_base_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="front_right_shoulder_disk_base_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_left_shoulder_disk_base_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_right_shoulder_disk_base_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="front_left_motor_connect_base_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="front_right_motor_connect_base_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_left_motor_connect_base_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_right_motor_connect_base_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+  </ros2_control>
+
 </robot>

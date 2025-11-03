@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find quadruped_description)/config/ros2_control.yaml</parameters> 
+    </plugin>
+  </gazebo>
+  
+  <!-- <gazebo reference="base_footprint">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    </gazebo> -->
+
+  <gazebo reference="base_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_left_femur_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_left_tibia_inner_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_left_tibia_outer_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_left_foot_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_left_shoulder_blade_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_left_motor_connect_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_left_motor_extension_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_left_28mm_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_left_100mm_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_left_femur_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_left_tibia_inner_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_left_tibia_outer_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_left_foot_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_left_shoulder_blade_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_left_motor_connect_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_left_motor_extension_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_left_28mm_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_left_100mm_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+    <gazebo reference="front_right_femur_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_right_tibia_inner_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_right_tibia_outer_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_right_foot_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_right_shoulder_blade_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_right_motor_connect_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_right_motor_extension_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_right_28mm_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="front_right_100mm_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_right_femur_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_right_tibia_inner_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_right_tibia_outer_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_right_foot_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_right_shoulder_blade_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_right_motor_connect_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_right_motor_extension_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_right_28mm_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+  <gazebo reference="rear_right_100mm_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2> 
+  </gazebo>
+
+</robot>

@@ -1,0 +1,82 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Found rclcpp: 16.0.14 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+-- Found FastRTPS: /opt/ros/humble/include  
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found rclpy: 3.3.17 (/opt/ros/humble/share/rclpy/cmake)
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description
+-- Install configuration: ""
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//urdf
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//urdf/common_properties.xacro
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//urdf/quadruped.xacro
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//urdf/quadruped.urdf.xacro
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_tibia_left_outer.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_motor_connect.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_motor_extension_taller.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_motor_connect.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_shoulder_disk_left.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_servo_spt5435LV.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_femur.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_servo_spt5435LV.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_motor_extension_taller.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_link_28mm.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_shoulder_disk_right.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_foot.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_link_28mm.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_femur.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_foot.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_link_100mm.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_tibia_left_inner.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_tibia_right_inner.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_tibia_right_outer.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_link_100mm.stl
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//rviz
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//rviz/urdf_config.rviz
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//launch
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//launch/display.launch.xml
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//config
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/lib/quadruped_description/joint_publisher.py
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/ament_index/resource_index/package_run_dependencies/quadruped_description
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/ament_index/resource_index/parent_prefix_path/quadruped_description
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/environment/ament_prefix_path.sh
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/environment/ament_prefix_path.dsv
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/environment/path.sh
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/environment/path.dsv
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/local_setup.bash
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/local_setup.sh
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/local_setup.zsh
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/local_setup.dsv
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/package.dsv
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/ament_index/resource_index/packages/quadruped_description
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/cmake/quadruped_descriptionConfig.cmake
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/cmake/quadruped_descriptionConfig-version.cmake
+-- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/package.xml

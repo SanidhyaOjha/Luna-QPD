@@ -1,0 +1,53 @@
+[0.006s] Invoking command in '/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description -- -j12 -l12
+[0.039s] Invoked command in '/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description -- -j12 -l12
+[0.050s] Invoking command in '/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description
+[0.057s] -- Install configuration: ""
+[0.057s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//urdf
+[0.057s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//urdf/common_properties.xacro
+[0.057s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//urdf/quadruped.xacro
+[0.057s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//urdf/quadruped.urdf.xacro
+[0.057s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes
+[0.057s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_tibia_left_outer.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_motor_connect.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_motor_extension_taller.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_motor_connect.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_shoulder_disk_left.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_servo_spt5435LV.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_femur.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_servo_spt5435LV.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_motor_extension_taller.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_link_28mm.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_shoulder_disk_right.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_foot.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_link_28mm.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_femur.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_foot.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_link_100mm.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_left_tibia_left_inner.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_tibia_right_inner.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_tibia_right_outer.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//meshes/leg_right_link_100mm.stl
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//rviz
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//rviz/urdf_config.rviz
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//launch
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//launch/display.launch.xml
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description//config
+[0.058s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/lib/quadruped_description/joint_publisher.py
+[0.059s] -- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/lib/quadruped_description/control_publisher.py
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/ament_index/resource_index/package_run_dependencies/quadruped_description
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/ament_index/resource_index/parent_prefix_path/quadruped_description
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/environment/ament_prefix_path.sh
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/environment/ament_prefix_path.dsv
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/environment/path.sh
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/environment/path.dsv
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/local_setup.bash
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/local_setup.sh
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/local_setup.zsh
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/local_setup.dsv
+[0.059s] -- Installing: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/package.dsv
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/ament_index/resource_index/packages/quadruped_description
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/cmake/ament_cmake_export_dependencies-extras.cmake
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/cmake/quadruped_descriptionConfig.cmake
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/cmake/quadruped_descriptionConfig-version.cmake
+[0.059s] -- Up-to-date: /home/nitye/my_robot_ws/src/quadruped_description/install/quadruped_description/share/quadruped_description/package.xml
+[0.060s] Invoked command in '/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description

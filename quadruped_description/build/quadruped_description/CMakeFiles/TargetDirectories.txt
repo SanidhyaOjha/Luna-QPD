@@ -1,0 +1,9 @@
+/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description/CMakeFiles/uninstall.dir
+/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description/CMakeFiles/quadruped_description_uninstall.dir
+/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description/CMakeFiles/test.dir
+/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description/CMakeFiles/edit_cache.dir
+/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description/CMakeFiles/rebuild_cache.dir
+/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description/CMakeFiles/list_install_components.dir
+/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description/CMakeFiles/install.dir
+/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description/CMakeFiles/install/local.dir
+/home/nitye/my_robot_ws/src/quadruped_description/build/quadruped_description/CMakeFiles/install/strip.dir

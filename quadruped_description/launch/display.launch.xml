@@ -6,10 +6,10 @@
     <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" />
     <remap from="/joint_states" to="/joint_states_modified" />
   </node>
-  <!-- <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui"> 
+  <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui"> 
     <param from="$(var initial_joint_states_path)" />
-  </node> -->
+  </node>
   <node pkg="rviz2" exec="rviz2" args="-d $(var rviz_config_path)" />
   <node pkg="quadruped_description" exec="joint_publisher.py" />
-  <node pkg="quadruped_description" exec="control_publisher.py" />
+  <!-- <node pkg="quadruped_description" exec="control_publisher.py" /> -->
 </launch>

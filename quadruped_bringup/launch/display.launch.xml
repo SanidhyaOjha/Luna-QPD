@@ -23,6 +23,6 @@
         args="-d $(var rviz_config_path)"
         output="screen" />
   <node pkg="quadruped_control"
-        exec="joint_state_closer"
+        exec="rviz_joint_state_closer"
         output="screen" />
 </launch>

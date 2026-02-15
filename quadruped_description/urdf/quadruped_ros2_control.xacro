@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="single_leg_joints" params="leg_prefix">
+  
+    <joint name="${leg_prefix}_leg_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="${leg_prefix}_femur_tibia_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="${leg_prefix}_femur_outer_tibia_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="${leg_prefix}_motor_extension_28mm_link_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="${leg_prefix}_shoulder_disk_100mm_link_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="${leg_prefix}_shoulder_disk_base_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+    <joint name="${leg_prefix}_motor_connect_base_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+
+  </xacro:macro>
+
+
+  <ros2_control name="quadruped_controller" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    
+    <xacro:single_leg_joints leg_prefix="front_left"/>
+    <xacro:single_leg_joints leg_prefix="front_right"/>
+    <xacro:single_leg_joints leg_prefix="rear_left"/>
+    <xacro:single_leg_joints leg_prefix="rear_right"/>
+
+  </ros2_control>
+</robot>

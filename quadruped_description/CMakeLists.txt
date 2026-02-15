@@ -27,11 +27,14 @@ install(PROGRAMS
   python/joint_states_modifier/joint_publisher.py
   python/joint_states_modifier/control_publisher.py
   python/joint_states_modifier/gazebo_joint_states_modifier.py
+  python/joint_states_modifier/gui_to_gazebo_mod.py
+  python/joint_states_modifier/control_angles_publisher.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "interfaces/msg/SingleLegJointState.msg"
+  "interfaces/msg/LegJointStates.msg"
 )
 
 

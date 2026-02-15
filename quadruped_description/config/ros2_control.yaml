@@ -16,31 +16,31 @@ forward_position_controller:
   ros__parameters:
     joints:
       - front_left_leg_joint
-      - front_right_leg_joint
-      - rear_left_leg_joint
-      - rear_right_leg_joint
       - front_left_femur_tibia_joint
-      - front_right_femur_tibia_joint
-      - rear_left_femur_tibia_joint
-      - rear_right_femur_tibia_joint
-      - front_left_motor_connect_base_joint
-      - front_right_motor_connect_base_joint
-      - rear_left_motor_connect_base_joint
-      - rear_right_motor_connect_base_joint
       - front_left_femur_outer_tibia_joint
-      - front_right_femur_outer_tibia_joint
-      - rear_left_femur_outer_tibia_joint
-      - rear_right_femur_outer_tibia_joint
+      - front_left_motor_connect_base_joint
       - front_left_shoulder_disk_base_joint
-      - front_right_shoulder_disk_base_joint
-      - rear_left_shoulder_disk_base_joint
-      - rear_right_shoulder_disk_base_joint
       - front_left_motor_extension_28mm_link_joint
-      - front_right_motor_extension_28mm_link_joint
-      - rear_left_motor_extension_28mm_link_joint
-      - rear_right_motor_extension_28mm_link_joint
       - front_left_shoulder_disk_100mm_link_joint
+      - front_right_leg_joint
+      - front_right_femur_tibia_joint
+      - front_right_femur_outer_tibia_joint
+      - front_right_motor_connect_base_joint
+      - front_right_shoulder_disk_base_joint
+      - front_right_motor_extension_28mm_link_joint
       - front_right_shoulder_disk_100mm_link_joint
+      - rear_left_leg_joint
+      - rear_left_femur_tibia_joint
+      - rear_left_femur_outer_tibia_joint
+      - rear_left_motor_connect_base_joint
+      - rear_left_shoulder_disk_base_joint
+      - rear_left_motor_extension_28mm_link_joint
       - rear_left_shoulder_disk_100mm_link_joint
+      - rear_right_leg_joint
+      - rear_right_femur_tibia_joint
+      - rear_right_femur_outer_tibia_joint
+      - rear_right_motor_connect_base_joint
+      - rear_right_shoulder_disk_base_joint
+      - rear_right_motor_extension_28mm_link_joint
       - rear_right_shoulder_disk_100mm_link_joint
     interface_name: position

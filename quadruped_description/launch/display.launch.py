@@ -61,7 +61,8 @@ def generate_launch_description():
         arguments=[
             "-topic", "/robot_description",
             "-name", "quadruped",
-            "-allow-remaining", "true"
+            "-allow-remaining", "true",
+            '-z', '0.4'
         ]
     )
 
@@ -89,7 +90,22 @@ def generate_launch_description():
         parameters=[robot_description, ros2controlConfigPath],
         output="both",
     )
+
+    joint_state_modifier = launch_ros.actions.Node(
+        package='quadruped_description',
+        executable='gui_to_gazebo_mod.py',
+    )
+
+    joint_state_modifier_2 = launch_ros.actions.Node(
+        package='quadruped_description',
+        executable='control_angles_publisher.py',
+    )
     
+    joint_state_publisher = launch_ros.actions.Node(
+        package="joint_state_publisher_gui",
+        executable="joint_state_publisher_gui",
+    )
+
     joint_state_broadcaster_spawner = launch_ros.actions.Node(
         package="controller_manager",
         executable="spawner",
@@ -110,6 +126,9 @@ def generate_launch_description():
         robot_state_publisher_node,
         rviz_node,
         control_node,
+        joint_state_modifier,
+        # joint_state_publisher,
+        joint_state_modifier_2,
         joint_state_broadcaster_spawner,
         robot_controller_spawner]
     

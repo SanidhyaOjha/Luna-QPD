@@ -34,17 +34,42 @@ class LoopClosureJointStatePublisher(Node):
 
         self.apply_initial_offsets_to_all_legs()
         for i in ["front_right", "front_left", "rear_right", "rear_left"]:
-            self.modify_joint_state(dependent_joint_name=f"{i}_shoulder_disk_base_joint", control_joint_name=f"{i}_motor_connect_base_joint")
-            self.modify_joint_state(dependent_joint_name=f"{i}_motor_extension_28mm_link_joint", control_joint_name=f"{i}_motor_connect_base_joint", mod = lambda theta: -theta-0.784)
-            # self.modify_joint_state(dependent_joint_name=f"{i}_femur_tibia_joint", control_joint_name=f"{i}_motor_connect_base_joint", mod = lambda theta: theta+0.89)
-            # self.modify_joint_state(dependent_joint_name=f"{i}_femur_tibia_joint", control_joint_name=f"{i}_leg_joint", mod = lambda theta: -theta)
-            self.mutli_modify_joint_state(dependent_joint_name=f"{i}_femur_tibia_joint", control_joint_list=[f"{i}_motor_connect_base_joint", f"{i}_leg_joint"], mod_list=[lambda theta: theta+0.89, lambda theta: -theta])
-            # self.modify_joint_state(dependent_joint_name=f"{i}_femur_outer_tibia_joint", control_joint_name=f"{i}_motor_connect_base_joint", mod = lambda theta: theta+0.89)
-            # self.modify_joint_state(dependent_joint_name=f"{i}_femur_outer_tibia_joint", control_joint_name=f"{i}_leg_joint", mod = lambda theta: -theta)
-            self.mutli_modify_joint_state(dependent_joint_name=f"{i}_femur_outer_tibia_joint", control_joint_list=[f"{i}_motor_connect_base_joint", f"{i}_leg_joint"], mod_list=[lambda theta: theta+0.89, lambda theta: -theta])
-            # self.modify_joint_state(dependent_joint_name=f"{i}_shoulder_disk_100mm_link_joint", control_joint_name=f"{i}_motor_connect_base_joint", mod = lambda theta: -theta-0.268)
-            # self.modify_joint_state(dependent_joint_name=f"{i}_shoulder_disk_100mm_link_joint", control_joint_name=f"{i}_leg_joint", mod = lambda theta: theta+0.31)
-            self.mutli_modify_joint_state(dependent_joint_name=f"{i}_shoulder_disk_100mm_link_joint", control_joint_list=[f"{i}_motor_connect_base_joint", f"{i}_leg_joint"], mod_list=[lambda theta: -theta-0.268, lambda theta: theta])
+            self.modify_joint_state(dependent_joint_name=f"{i}_shoulder_disk_base_joint", 
+                                    control_joint_name=f"{i}_motor_connect_base_joint",
+                                    mod= lambda theta: theta+0.0) # 0.9
+            self.modify_joint_state(dependent_joint_name=f"{i}_motor_extension_28mm_link_joint",
+                                    control_joint_name=f"{i}_motor_connect_base_joint", 
+                                    mod = lambda theta: -theta-0.8) # -0.784 
+            # self.modify_joint_state(dependent_joint_name=f"{i}_femur_tibia_joint", 
+            # control_joint_name=f"{i}_motor_connect_base_joint", 
+            # mod = lambda theta: theta+0.89)
+            # self.modify_joint_state(dependent_joint_name=f"{i}_femur_tibia_joint", 
+            # control_joint_name=f"{i}_leg_joint", 
+            # mod = lambda theta: -theta)
+            self.mutli_modify_joint_state(
+                dependent_joint_name=f"{i}_femur_tibia_joint", 
+                control_joint_list=[f"{i}_motor_connect_base_joint", f"{i}_leg_joint"], 
+                mod_list=[lambda theta: theta+0.89, lambda theta: -theta]) # 0.89, 0
+            # self.modify_joint_state(dependent_joint_name=f"{i}_femur_outer_tibia_joint", 
+            # control_joint_name=f"{i}_motor_connect_base_joint", 
+            # mod = lambda theta: theta+0.89)
+            # self.modify_joint_state(dependent_joint_name=f"{i}_femur_outer_tibia_joint", 
+            # control_joint_name=f"{i}_leg_joint", 
+            # mod = lambda theta: -theta)
+            self.mutli_modify_joint_state(
+                dependent_joint_name=f"{i}_femur_outer_tibia_joint", 
+                control_joint_list=[f"{i}_motor_connect_base_joint", f"{i}_leg_joint"], 
+                mod_list=[lambda theta: theta+0.89, lambda theta: -theta]) # 0.89, 0
+            # self.modify_joint_state(dependent_joint_name=f"{i}_shoulder_disk_100mm_link_joint", 
+            # control_joint_name=f"{i}_motor_connect_base_joint", 
+            # mod = lambda theta: -theta-0.268)
+            # self.modify_joint_state(dependent_joint_name=f"{i}_shoulder_disk_100mm_link_joint", 
+            # control_joint_name=f"{i}_leg_joint", 
+            # mod = lambda theta: theta+0.31)
+            self.mutli_modify_joint_state(
+                dependent_joint_name=f"{i}_shoulder_disk_100mm_link_joint", 
+                control_joint_list=[f"{i}_motor_connect_base_joint", f"{i}_leg_joint"], 
+                mod_list=[lambda theta: -theta-0.268, lambda theta: theta]) # -0.268, 0
 
         # Republish
         new_msg = JointState()
@@ -71,13 +96,6 @@ class LoopClosureJointStatePublisher(Node):
         dependent_angle = output_angle
         self.joint_positions[dependent_joint_name] = dependent_angle
 
-    # def multi_mod(self, angles_list, mod=lambda x:x):
-    #     output_angle = 0.0
-    #     for i in len(range(angles_list)):
-    #         output_angle += angles_list[i]
-    #     output_angle = mod(output_angle)
-    #     return output_angle
-
     def apply_initial_offset(self, joint_name, offset):
         if joint_name in self.joint_positions:
             self.joint_positions[joint_name] += offset
@@ -87,9 +105,7 @@ class LoopClosureJointStatePublisher(Node):
             self.apply_initial_offset(f"{i}_motor_connect_base_joint", -0.58)
             self.apply_initial_offset(f"{i}_motor_extension_28mm_link_joint", -0.178)
             self.apply_initial_offset(f"{i}_shoulder_disk_100mm_link_joint", 0.31)
-            self.apply_initial_offset(f"{i}_shoulder_disk_base_joint", -0.58)
-    
-
+            self.apply_initial_offset(f"{i}_shoulder_disk_base_joint", -0.58)    
     
 def main(args=None):
     rclpy.init(args=args)

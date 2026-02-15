@@ -6,9 +6,11 @@ import math
 import numpy as np
 import time
 
-class PatternController(Node):
+# Publishes controllable(hip, knee) joint states directly, works for rviz2, not for gazebo
+
+class RvizPatternController(Node):
     def __init__(self):
-        super().__init__('pattern_controller')
+        super().__init__('rviz_pattern_controller')
         self.publisher = self.create_publisher(JointState, '/joint_states', 10)
         self.timer = self.create_timer(0.005, self.timer_callback)  # 20 Hz loop
 
@@ -57,7 +59,7 @@ class PatternController(Node):
 
 def main(args=None):
     rclpy.init(args=args)
-    node = PatternController()
+    node = RvizPatternController()
     rclpy.spin(node)
     node.destroy_node()
     rclpy.shutdown()

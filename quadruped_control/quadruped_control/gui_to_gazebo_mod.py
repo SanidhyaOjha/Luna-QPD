@@ -2,11 +2,13 @@
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
-from quadruped_description.msg import LegJointStates #type: ignore
+from quadruped_interfaces.msg import LegJointStates #type: ignore
 from std_msgs.msg import Float64MultiArray
 import math
 import sympy as sp
 import numpy as np
+
+# Publishes closed joint states received to Gazebo, doesn't work, needs joint_state_publisher_gui and joint_state_closer
 
 class LoopClosureJointStatePublisher(Node):
     def __init__(self):

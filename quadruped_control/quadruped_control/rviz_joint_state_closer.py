@@ -6,9 +6,11 @@ import math
 import sympy as sp
 import numpy as np
 
-class LoopClosureJointStatePublisher(Node):
+# Publishes closed joint states, works with rviz2, joint_state_publisher_gui or rviz_gait_controller
+
+class LoopClosureModifier(Node):
     def __init__(self):
-        super().__init__('custom_joint_state_publisher')
+        super().__init__('closed_joint_states_modifier')
         self.subscription = self.create_subscription(
             JointState,
             '/joint_states',
@@ -109,7 +111,7 @@ class LoopClosureJointStatePublisher(Node):
     
 def main(args=None):
     rclpy.init(args=args)
-    node = LoopClosureJointStatePublisher()
+    node = LoopClosureModifier()
     rclpy.spin(node)
     node.destroy_node()
     rclpy.shutdown()

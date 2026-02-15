@@ -1,0 +1,26 @@
+<launch>
+  <let name="urdf_path"
+       value="$(find-pkg-share quadruped_description)/urdf/quadruped.urdf.xacro" />
+
+  <node pkg="robot_state_publisher"
+        exec="robot_state_publisher"
+        output="screen">
+    <param name="robot_description"
+           value="$(command 'xacro $(var urdf_path)')" />
+    <remap from="/joint_states" to="/joint_states_modified" />
+  </node>
+  <node pkg="ros_gz_sim"
+        exec="create"
+        args="-topic robot_description"
+        output="screen" />
+  <node pkg="joint_state_publisher_gui"
+        exec="joint_state_publisher_gui"
+        output="screen" />
+  <node pkg="quadruped_control"
+        exec="joint_state_closer"
+        output="screen" />
+        
+  <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+    <arg name="gz_args" value="-r empty.sdf" />
+  </include>
+</launch>

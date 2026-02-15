@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
+
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
-from quadruped_description.msg import LegJointStates #type: ignore
+from quadruped_interfaces.msg import LegJointStates #type: ignore
 from std_msgs.msg import Float64MultiArray
 import math
 import sympy as sp
 import numpy as np
 import time
 
-class LoopClosureJointStatePublisher(Node):
+# Sanidhya's code, works for gazebo
+
+class GazeboLoopClosurePublisher(Node):
     def __init__(self):
-        super().__init__('control_angles_publisher')
+        super().__init__('gazebo_loop_closer_publisher')
         self.publisher = self.create_publisher(Float64MultiArray, '/forward_position_controller/commands', 10)
         self.timer_period = 0.1
         self.timer_ = self.create_timer(self.timer_period, self.timer_callback)  # 10 Hz
@@ -59,14 +62,14 @@ class LoopClosureJointStatePublisher(Node):
             output_angle.append(control_angles[1]-0.51)
             output_angle.append(-control_angle_sum)
         # output_angles = output_angle*4
-        self.get_logger().info(str(output_angle))
+        # self.get_logger().info(str(output_angle))
         msg = Float64MultiArray()
         msg.data = output_angle
         self.publisher.publish(msg)
     
 def main(args=None):
     rclpy.init(args=args)
-    node = LoopClosureJointStatePublisher()
+    node = GazeboLoopClosurePublisher()
     rclpy.spin(node)
     node.destroy_node()
     rclpy.shutdown()

@@ -2,10 +2,12 @@
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
-from quadruped_description.msg import SingleLegJointState, LegJointStates # type: ignore
+from quadruped_interfaces.msg import SingleLegJointState, LegJointStates # type: ignore
 import math
 import sympy as sp
 import numpy as np
+
+# Meant for scalability, doesn't work, can't complete it now since have forgotten the workflow planned for it
 
 class LoopClosureJointStatePublisher(Node):
     def __init__(self):

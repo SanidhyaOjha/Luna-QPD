@@ -250,9 +250,9 @@
     <joint name="${prefix}_left_shoulder_disk_100mm_link_joint" type="revolute">
       <parent link="${prefix}_left_shoulder_blade_link" />
       <child link="${prefix}_left_100mm_link" />
-      <origin xyz="0 0 0.0275" rpy="0 ${5*pi/6} 0" />
+      <origin xyz="0 0.0 0.0275" rpy="0 ${5*pi/6} 0" />
       <axis xyz="0 1 0" />
-      <limit lower="${shoulder_disk_100mm_link_initial_angle}" upper="${pi / 2}" effort="15.0" velocity="0.5" />
+      <limit lower="${-pi /2}" upper="${pi / 2}" effort="1.0" velocity="0.5" />
     </joint>
   </xacro:macro>
 
@@ -491,7 +491,7 @@
       <child link="${prefix}_right_100mm_link" />
       <origin xyz="0 0 0.0275" rpy="0 ${5*pi/6} 0" />
       <axis xyz="0 1 0" />
-      <limit lower="${shoulder_disk_100mm_link_initial_angle}" upper="${pi / 2}" effort="15.0" velocity="0.5" />
+      <limit lower="${-pi/2}" upper="${pi / 2}" effort="1.0" velocity="0.5" />
     </joint>
   </xacro:macro>
 

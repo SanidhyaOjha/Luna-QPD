@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:property name="base_length" value="0.284" />
+  <xacro:property name="base_length" value="0.2" />
   <xacro:property name="base_width" value="0.114" />
   <xacro:property name="base_height" value="0.04" />
   <xacro:property name="femur_radius" value="0.015" />
@@ -156,7 +156,7 @@
         <geometry>
           <mesh filename="file://$(find quadruped_description)/meshes/leg_left_motor_connect.stl" scale="0.001 0.001 0.001" />
         </geometry>
-        <origin xyz="0 0 0" rpy="${pi / 2} 0 ${pi}" />
+        <origin xyz="0 0 0" rpy="${pi / 2} 0 0" />
       </visual>
       <collision>
         <geometry>
@@ -222,7 +222,7 @@
     <joint name="${prefix}_left_motor_extension_28mm_link_joint" type="revolute">
       <parent link="${prefix}_left_motor_extension_link" />
       <child link="${prefix}_left_28mm_link" />
-      <origin xyz="-0.0244 0 0" rpy="0 ${pi/2} 0" />
+      <origin xyz="-0.0244 0.005 0" rpy="0 ${pi/2} 0" />
       <axis xyz="0 1 0" />
       <limit lower="${motor_extension_28mm_link_initial_angle}" upper="${pi / 2}" effort="5.0" velocity="0.5" />
     </joint>
@@ -250,7 +250,7 @@
     <joint name="${prefix}_left_shoulder_disk_100mm_link_joint" type="revolute">
       <parent link="${prefix}_left_shoulder_blade_link" />
       <child link="${prefix}_left_100mm_link" />
-      <origin xyz="0 0.0 0.0275" rpy="0 ${5*pi/6} 0" />
+      <origin xyz="0 0.005 0.0275" rpy="0 ${5*pi/6} 0" />
       <axis xyz="0 1 0" />
       <limit lower="${-pi /2}" upper="${pi / 2}" effort="1.0" velocity="0.5" />
     </joint>
@@ -461,7 +461,7 @@
     <joint name="${prefix}_right_motor_extension_28mm_link_joint" type="revolute">
       <parent link="${prefix}_right_motor_extension_link" />
       <child link="${prefix}_right_28mm_link" />
-      <origin xyz="-0.0244 0 0" rpy="0 ${pi/2} 0" />
+      <origin xyz="-0.0244 -0.007 0" rpy="0 ${pi/2} 0" />
       <axis xyz="0 1 0" />
       <limit lower="${motor_extension_28mm_link_initial_angle}" upper="${pi / 2}" effort="5.0" velocity="0.5" />
     </joint>
@@ -489,7 +489,7 @@
     <joint name="${prefix}_right_shoulder_disk_100mm_link_joint" type="revolute">
       <parent link="${prefix}_right_shoulder_blade_link" />
       <child link="${prefix}_right_100mm_link" />
-      <origin xyz="0 0 0.0275" rpy="0 ${5*pi/6} 0" />
+      <origin xyz="0 -0.011 0.0275" rpy="0 ${5*pi/6} 0" />
       <axis xyz="0 1 0" />
       <limit lower="${-pi/2}" upper="${pi / 2}" effort="1.0" velocity="0.5" />
     </joint>
@@ -518,44 +518,61 @@
   <joint name="rear_left_leg_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_left_femur_link" />
-    <origin xyz="${-base_length / 4.0} ${base_width / 2.0} 0" rpy="0 ${pi / 4.0} 0" />
+    <origin xyz="${-base_length / 2.0} ${base_width / 2.0} 0" rpy="0 ${pi / 4.0} 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
   <joint name="rear_left_shoulder_disk_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_left_shoulder_blade_link" />
-    <origin xyz="${-base_length / 4.0} ${base_width / 2.0} 0" rpy="0 0 0" />
+    <origin xyz="${-base_length / 2.0} ${base_width / 2.0} 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
   <joint name="rear_left_motor_connect_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_left_motor_connect_link" />
-    <origin xyz="${(-base_length / 4.0) + (motor_femur_offset_x)} ${base_width / 2.0} -0.02" rpy="0 0 0" />
+    <origin xyz="${(-base_length / 2.0) + (motor_femur_offset_x)} ${base_width / 2.0} -0.02" rpy="0 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
 
+  <link name="front_left_dummy_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.02" length="0.01" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <material name="green" />
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="front_left_hip_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="front_left_dummy_link" />
+    <origin xyz="${base_length / 2.0} ${base_width / 2.0} 0" rpy="${-pi/2.0} 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
+  </joint>
   <xacro:leg_assem_left prefix="front" />
   <joint name="front_left_leg_joint" type="revolute">
-    <parent link="base_link" />
+    <parent link="front_left_dummy_link" />
     <child link="front_left_femur_link" />
-    <origin xyz="${base_length / 4.0} ${base_width / 2.0} 0" rpy="0 ${pi / 4.0} 0" />
+    <origin xyz="0 0 0" rpy="${pi/2.0} 0 ${pi / 4.0}" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
   <joint name="front_left_shoulder_disk_base_joint" type="revolute">
-    <parent link="base_link" />
+    <parent link="front_left_dummy_link" />
     <child link="front_left_shoulder_blade_link" />
-    <origin xyz="${base_length / 4.0} ${base_width / 2.0} 0" rpy="0 0 0" />
+    <origin xyz="0 0 0" rpy="${pi/2.0} 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
   <joint name="front_left_motor_connect_base_joint" type="revolute">
-    <parent link="base_link" />
+    <parent link="front_left_dummy_link" />
     <child link="front_left_motor_connect_link" />
-    <origin xyz="${(base_length / 4.0) + (motor_femur_offset_x)} ${base_width / 2.0} -0.02" rpy="0 0 0" />
+    <origin xyz="${motor_femur_offset_x} 0.02 0" rpy="${pi/2.0} 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
@@ -564,44 +581,61 @@
   <joint name="rear_right_leg_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_right_femur_link" />
-    <origin xyz="${-base_length / 4.0} ${-base_width / 2.0} 0" rpy="0 ${pi / 4.0} 0" />
+    <origin xyz="${-base_length / 2.0} ${-base_width / 2.0} 0" rpy="0 ${pi / 4.0} 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
   <joint name="rear_right_shoulder_disk_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_right_shoulder_blade_link" />
-    <origin xyz="${-base_length / 4.0} ${-base_width / 2.0} 0" rpy="0 0 0" />
+    <origin xyz="${-base_length / 2.0} ${-base_width / 2.0} 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
   <joint name="rear_right_motor_connect_base_joint" type="revolute">
     <parent link="base_link" />
     <child link="rear_right_motor_connect_link" />
-    <origin xyz="${(-base_length / 4.0) + (motor_femur_offset_x)} ${-base_width / 2.0} -0.02" rpy="0 0 0" />
+    <origin xyz="${(-base_length / 2.0) + (motor_femur_offset_x)} ${-base_width / 2.0} -0.02" rpy="0 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
 
+  <link name="front_right_dummy_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.02" length="0.01" />
+        <origin xyz="0 0 0" rpy="${pi/2.0} 0 0" />
+        <material name="green" />
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="front_right_hip_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="front_right_dummy_link" />
+    <origin xyz="${base_length / 2.0} ${-base_width / 2.0} 0" rpy="${pi/2.0} 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
+  </joint>
   <xacro:leg_assem_right prefix="front" />
   <joint name="front_right_leg_joint" type="revolute">
-    <parent link="base_link" />
+    <parent link="front_right_dummy_link" />
     <child link="front_right_femur_link" />
-    <origin xyz="${base_length / 4.0} ${-base_width / 2.0} 0" rpy="0 ${pi / 4.0} 0" />
+    <origin xyz="0 0 0" rpy="${-pi/2.0} 0 ${-pi / 4.0}" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
   <joint name="front_right_shoulder_disk_base_joint" type="revolute">
-    <parent link="base_link" />
+    <parent link="front_right_dummy_link" />
     <child link="front_right_shoulder_blade_link" />
-    <origin xyz="${base_length / 4.0} ${-base_width / 2.0} 0" rpy="0 0 0" />
+    <origin xyz="0 0 0" rpy="${-pi/2.0} 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>
   <joint name="front_right_motor_connect_base_joint" type="revolute">
-    <parent link="base_link" />
+    <parent link="front_right_dummy_link" />
     <child link="front_right_motor_connect_link" />
-    <origin xyz="${(base_length / 4.0) + (motor_femur_offset_x)} ${-base_width / 2.0} -0.02" rpy="0 0 0" />
+    <origin xyz="${motor_femur_offset_x} -0.02 0.003" rpy="${-pi/2.0} 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.57" upper="1.57" effort="5.0" velocity="0.5" />
   </joint>

@@ -71,5 +71,19 @@
     <xacro:single_leg_joints leg_prefix="rear_left"/>
     <xacro:single_leg_joints leg_prefix="rear_right"/>
 
+    <joint name="front_left_hip_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="front_right_hip_joint">
+      <command_interface name="position">
+        <param name="min"> -3.14 </param>
+        <param name="max"> 3.14 </param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
   </ros2_control>
 </robot>

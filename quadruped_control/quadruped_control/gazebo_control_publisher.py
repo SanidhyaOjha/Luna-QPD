@@ -61,7 +61,8 @@ class GazeboLoopClosurePublisher(Node):
             output_angle.append(-control_angles[1]-0.78) 
             output_angle.append(control_angles[1]-0.51)
             output_angle.append(-control_angle_sum)
-        # output_angles = output_angle*4
+            if leg == 'FR' or leg =='FL':
+                output_angle.append(0.0)
         # self.get_logger().info(str(output_angle))
         msg = Float64MultiArray()
         msg.data = output_angle

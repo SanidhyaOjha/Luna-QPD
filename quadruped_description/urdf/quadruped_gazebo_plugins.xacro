@@ -58,5 +58,15 @@
   <xacro:single_leg_friction leg_name="front_right"/>
   <xacro:single_leg_friction leg_name="rear_left"/> 
   <xacro:single_leg_friction leg_name="rear_right"/>
-  
+
+  <gazebo reference="front_left_dummy_link">
+      <mu1>0.2</mu1>
+      <mu2>0.2</mu2> 
+    </gazebo>
+
+  <gazebo reference="front_right_dummy_link">
+      <mu1>0.2</mu1>
+      <mu2>0.2</mu2> 
+    </gazebo>
+
 </robot>

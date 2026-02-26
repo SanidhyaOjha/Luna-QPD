@@ -116,7 +116,7 @@ def generate_launch_description():
     )
 
     gazebo_control_publisher = Node(
-        package=control_pkg,
+        package="quadruped_control",
         executable="gazebo_control_publisher",
         output="screen"
     )

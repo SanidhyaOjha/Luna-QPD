@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
@@ -10,63 +9,86 @@ import sympy as sp
 import numpy as np
 import time
 
-# Sanidhya's code, works for gazebo
-
 class GazeboLoopClosurePublisher(Node):
     def __init__(self):
         super().__init__('gazebo_loop_closer_publisher')
-        self.publisher = self.create_publisher(Float64MultiArray, '/forward_position_controller/commands', 10)
-        self.timer_period = 0.1
-        self.timer_ = self.create_timer(self.timer_period, self.timer_callback)  # 10 Hz
+        self.publisher = self.create_publisher(
+            Float64MultiArray,
+            '/forward_position_controller/commands',
+            10
+        )
+        self.timer_ = self.create_timer(0.1, self.timer_callback)
         self.phase_offsets = {
             'FL': 0.0,
-            'FR': math.pi/2,
-            'RL': math.pi/2,
+            'FR': math.pi,
+            'RL': math.pi,
             'RR': 0.0,
         }
         self.start_time = time.time()
+        self.base_suffixes = [
+            "leg_joint",
+            "femur_tibia_joint",
+            "femur_outer_tibia_joint",
+            "motor_connect_base_joint",
+            "shoulder_disk_base_joint",
+            "motor_extension_28mm_link_joint",
+            "shoulder_disk_100mm_link_joint",
+        ]
+        self.front_extra_suffix = "hip_joint"
+        self.leg_map = {
+            "FL": "front_left",
+            "FR": "front_right",
+            "RL": "rear_left",
+            "RR": "rear_right"
+        }
+        self.joint_order = []
+        for leg in ["FL", "FR", "RL", "RR"]:
+            prefix = self.leg_map[leg]
+            self.joint_order += [
+                f"{prefix}_{suffix}" for suffix in self.base_suffixes
+            ]
+            if leg in ["FL", "FR"]:
+                self.joint_order.append(f"{prefix}_{self.front_extra_suffix}")
 
-
-    def leg_gait(self,phase):
+    def leg_gait(self, phase):
         t = time.time() - self.start_time
-        freq = 1.0  # gait frequency (1 Hz = 1 full trot cycle per second)
+        freq = 1.0
 
-        # Motion amplitude per joint
         hip_amp = 0.6
         knee_amp = 0.8
 
-        # Base angles (to keep knees bent, not fully extended)
         hip_base = 0.0
         knee_base = 0.8
 
         hip_angle = hip_base + hip_amp * math.sin(2 * math.pi * freq * t + phase)
-        knee_angle = knee_base + knee_amp * math.sin(2 * math.pi * freq * t + phase )  # slight lag for realism
+        knee_angle = knee_base + knee_amp * math.sin(2 * math.pi * freq * t + phase)
+
         return hip_angle, knee_angle
 
-
     def timer_callback(self):
-        # control_angles = [0.0, 0.0]
-        # control_angles[1] += 0.54
-        output_angle = []
+        joint_commands = {}
         for leg, phase in self.phase_offsets.items():
+            hip, knee = self.leg_gait(phase)
+            knee -= (math.pi / 4)
+            control_angle_sum = round(knee + hip, 2)
+            prefix = self.leg_map[leg]
 
-            control_angles = list(self.leg_gait(phase))
-            control_angles[1] -= ((math.pi)/4)
-            control_angle_diff = round(control_angles[1] - control_angles[0], 2)
-            control_angle_sum = round(control_angles[1] + control_angles[0], 2)
-            output_angle.append(control_angles[0])
-            output_angle.append(-control_angle_sum) # fix offset, -0.4 is the max position of tibia joints, find limits of motor connnect joint and make it according to that
-            output_angle.append(-control_angle_sum)
-            output_angle.append(-control_angles[1]-0.78)
-            output_angle.append(-control_angles[1]-0.78) 
-            output_angle.append(control_angles[1]-0.51)
-            output_angle.append(-control_angle_sum)
-        # output_angles = output_angle*4
-        # self.get_logger().info(str(output_angle))
+            joint_commands[f"{prefix}_leg_joint"] = -hip
+            joint_commands[f"{prefix}_femur_tibia_joint"] = -control_angle_sum + 0.1
+            joint_commands[f"{prefix}_femur_outer_tibia_joint"] = -control_angle_sum + 0.1
+            joint_commands[f"{prefix}_motor_connect_base_joint"] = -knee - 0.78
+            joint_commands[f"{prefix}_shoulder_disk_base_joint"] = -knee - 0.78
+            joint_commands[f"{prefix}_motor_extension_28mm_link_joint"] = knee 
+            joint_commands[f"{prefix}_shoulder_disk_100mm_link_joint"] = 0.57 #- control_angle_sum
+
+            if leg in ["FL", "FR"]:
+                joint_commands[f"{prefix}_hip_joint"] = 0.0
+
+        output_angle = [joint_commands[name] for name in self.joint_order]
         msg = Float64MultiArray()
         msg.data = output_angle
         self.publisher.publish(msg)
-    
+
 def main(args=None):
     rclpy.init(args=args)
     node = GazeboLoopClosurePublisher()

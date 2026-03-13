@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
-from sensor_msgs.msg import JointState
-from quadruped_interfaces.msg import LegJointStates #type: ignore
 from std_msgs.msg import Float64MultiArray
 import math
-import sympy as sp
-import numpy as np
 import time
 
 class GazeboLoopClosurePublisher(Node):

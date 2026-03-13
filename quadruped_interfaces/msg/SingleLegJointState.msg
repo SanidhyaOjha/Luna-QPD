@@ -1,4 +1,0 @@
-string leg_name
-float64 leg_pitch_control_motor_angle
-float64 leg_roll_control_motor_angle
-float64 knee_control_motor_angle

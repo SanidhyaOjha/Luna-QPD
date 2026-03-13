@@ -1,0 +1,5 @@
+string bot_name
+FrontCommand front_left
+FrontCommand front_right
+RearCommand rear_left
+RearCommand rear_right

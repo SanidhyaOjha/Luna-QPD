@@ -1,0 +1,3 @@
+float64 hip_roll
+float64 hip_pitch
+float64 knee_pitch

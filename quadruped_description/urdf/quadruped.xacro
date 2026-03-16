@@ -56,7 +56,7 @@
       </collision>
       <inertial>
         <mass value="0.0124" />
-        <origin xyz="${-((- tibia_length / 2) + 0.005)} -0.01 0" rpy="0 ${pi / 2} 0" />
+        <origin xyz="${-((- tibia_length / 2) + 0.005)} -0.01 0" rpy="0 0 0" />
         <inertia ixx="8.82e-6" ixy="0.669e-6" ixz="1.016e-6"
                 iyy="21.59e-6" iyz="0.574e-6"
                 izz="13.09e-6" />
@@ -85,7 +85,7 @@
       </collision>
       <inertial>
         <mass value="0.0124" />
-        <origin xyz="${-((- tibia_length / 2) + 0.005)} 0 0" rpy="0 ${pi / 2} 0" />
+        <origin xyz="${-((- tibia_length / 2) + 0.005)} 0 0" rpy="${pi/2} 0 ${15*pi/18}" />
         <inertia ixx="6.165e-6" ixy="0.42e-6" ixz="7.47e-6"
                 iyy="18.1e-6" iyz="0.327e-6"
                 izz="14.18e-6" />
@@ -119,7 +119,7 @@
       </collision>
       <inertial>
         <mass value="0.00524" />
-        <origin xyz="0 -0.005 0" rpy="0 0 0" />
+        <origin xyz="0 -0.005 0" rpy="0 ${pi/2} 0" />
         <inertia ixx="0.251e-6" ixy="0e-6" ixz="0.005e-6"
                 iyy="0.386e-6" iyz="0e-6"
                 izz="0.477e-6" />
@@ -145,7 +145,7 @@
       </collision>
       <inertial>
         <mass value="0.00465" />
-        <origin xyz="0.009 0 0.009" rpy="${pi/2} 0 0" />
+        <origin xyz="0.009 0 0.009" rpy="0 0 0" />
         <inertia ixx="0.574e-6" ixy="0.005e-6" ixz="0.006e-6"
                 iyy="1.24e-6" iyz="0.006e-6"
                 izz="0.695e-6" />
@@ -166,7 +166,7 @@
       </collision>
       <inertial>
         <mass value="0.00524" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0" />
         <inertia ixx="0.006e-6" ixy="0e-6" ixz="0.001e-6"
                 iyy="0.059e-6" iyz="0e-6"
                 izz="0.063e-6" />
@@ -187,7 +187,7 @@
       </collision>
       <inertial>
         <mass value="0.001" />
-        <origin xyz="-0.014 0 0" rpy="0 ${pi/2} 0" />
+        <origin xyz="-0.014 0 0" rpy="${pi/2} 0 0" />
         <inertia ixx="0.018e-6" ixy="0.0005e-6" ixz="0"
                 iyy="0.068e-6" iyz="0e-6"
                 izz="0.0846e-6" />
@@ -241,7 +241,7 @@
       </collision>
       <inertial>
         <mass value="0.0034" />
-        <origin xyz="0.05 0 0" rpy="0 ${pi/2} 0" />
+        <origin xyz="0.05 0 0" rpy="0 0 0" />
         <inertia ixx="1.019e-6" ixy="0e-6" ixz="0"
                 iyy="3.798e-6" iyz="0e-6"
                 izz="3.01e-6" />
@@ -295,7 +295,7 @@
       </collision>
       <inertial>
         <mass value="0.0124" />
-        <origin xyz="${-((- tibia_length / 2) + 0.005)} 0 0" rpy="0 ${pi / 2} 0" />
+        <origin xyz="${-((- tibia_length / 2) + 0.005)} 0 0" rpy="0 0 0" />
         <inertia ixx="8.82e-6" ixy="0.669e-6" ixz="1.016e-6"
                 iyy="21.59e-6" iyz="0.574e-6"
                 izz="13.09e-6" />
@@ -324,7 +324,7 @@
       </collision>
       <inertial>
         <mass value="0.0124" />
-        <origin xyz="${-((- tibia_length / 2) + 0.005)} 0.01 0" rpy="0 ${pi / 2} 0" />
+        <origin xyz="${-((- tibia_length / 2) + 0.005)} 0.01 0" rpy="${pi/2} 0 ${15*pi/18}" />
         <inertia ixx="6.165e-6" ixy="0.42e-6" ixz="7.47e-6"
                 iyy="18.1e-6" iyz="0.327e-6"
                 izz="14.18e-6" />
@@ -358,7 +358,7 @@
       </collision>
       <inertial>
         <mass value="0.00524" />
-        <origin xyz="0 -0.005 0" rpy="0 0 0" />
+        <origin xyz="0 -0.005 0" rpy="${pi/2} 0 0" />
         <inertia ixx="0.251e-6" ixy="0e-6" ixz="0.005e-6"
                 iyy="0.386e-6" iyz="0e-6"
                 izz="0.477e-6" />
@@ -384,7 +384,7 @@
       </collision>
       <inertial>
         <mass value="0.00465" />
-        <origin xyz="0.009 0 0.009" rpy="${pi/2} 0 0" />
+        <origin xyz="0.009 0 0.009" rpy="0 0 0" />
         <inertia ixx="0.574e-6" ixy="0.005e-6" ixz="0.006e-6"
                 iyy="1.24e-6" iyz="0.006e-6"
                 izz="0.695e-6" />
@@ -405,7 +405,7 @@
       </collision>
       <inertial>
         <mass value="0.00524" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0" />
         <inertia ixx="0.006e-6" ixy="0e-6" ixz="0.001e-6"
                 iyy="0.059e-6" iyz="0e-6"
                 izz="0.063e-6" />
@@ -426,7 +426,7 @@
       </collision>
       <inertial>
         <mass value="0.001" />
-        <origin xyz="-0.014 0 0" rpy="0 ${pi/2} 0" />
+        <origin xyz="-0.014 0 0" rpy="${pi/2} 0 0" />
         <inertia ixx="0.018e-6" ixy="0.0005e-6" ixz="0"
                 iyy="0.068e-6" iyz="0e-6"
                 izz="0.0846e-6" />
@@ -480,7 +480,7 @@
       </collision>
       <inertial>
         <mass value="0.0034" />
-        <origin xyz="0.05 0 0" rpy="0 ${pi/2} 0" />
+        <origin xyz="0.05 0 0" rpy="0 0 0" />
         <inertia ixx="1.019e-6" ixy="0e-6" ixz="0"
                 iyy="3.798e-6" iyz="0e-6"
                 izz="3.01e-6" />

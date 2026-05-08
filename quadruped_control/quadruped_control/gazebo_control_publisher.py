@@ -13,6 +13,7 @@ class GazeboLoopClosurePublisher(Node):
             '/forward_position_controller/commands',
             10
         )
+        self.control_angle_publisher = self.create_publisher(Float64MultiArray,'/control_angles',10)
         self.timer_ = self.create_timer(0.1, self.timer_callback)
         self.phase_offsets = {
             'FL': 0.0,
@@ -63,11 +64,14 @@ class GazeboLoopClosurePublisher(Node):
 
     def timer_callback(self):
         joint_commands = {}
+        control_commands = {}
         for leg, phase in self.phase_offsets.items():
             hip, knee = self.leg_gait(phase)
             knee -= (math.pi / 4)
             control_angle_sum = round(knee + hip, 2)
             prefix = self.leg_map[leg]
+            control_commands[f"{prefix}_hip"] = hip
+            control_commands[f"{prefix}_knee"] = knee
 
             joint_commands[f"{prefix}_leg_joint"] = -hip
             joint_commands[f"{prefix}_femur_tibia_joint"] = -control_angle_sum + 0.1
@@ -80,6 +84,7 @@ class GazeboLoopClosurePublisher(Node):
             if leg in ["FL", "FR"]:
                 joint_commands[f"{prefix}_hip_joint"] = 0.0
 
+        self.control_angle_publisher.publish(Float64MultiArray(data=list(control_commands.values())))   
         output_angle = [joint_commands[name] for name in self.joint_order]
         msg = Float64MultiArray()
         msg.data = output_angle

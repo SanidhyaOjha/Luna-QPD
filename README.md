@@ -1,8 +1,5 @@
 # Luna-QPD: 10-DoF Quadruped with a ROS 2 Digital Twin
 
-> **JRD301: Mini Project in Robotics, IIT Delhi (2026)**, under **Prof. Shubhendu Bhasin**.
-> Part of a digital-twin project: model an in-house robot accurately enough that locomotion and control algorithms can be developed in simulation before they run on the physical robot.
-
 <p align="center">
   <img src="docs/media/luna_2.jpg" width="48%" alt="Luna quadruped, assembled">
   <img src="docs/media/luna_rviz.png" width="30%" alt="Luna digital twin in RViz">

@@ -5,7 +5,7 @@ from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
 from launch.conditions import IfCondition, UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, Command
+from launch.substitutions import LaunchConfiguration, Command, PythonExpression
 from launch_ros.substitutions import FindPackageShare
 from launch_ros.actions import Node
 
@@ -115,10 +115,25 @@ def generate_launch_description():
         arguments=["forward_position_controller"],
     )
 
+    gait_arg = DeclareLaunchArgument(
+        "gait",
+        default_value="sine",
+        description="Gait generator: 'sine' or 'bezier'"
+    )
+    gait = LaunchConfiguration("gait")
+
     gazebo_control_publisher = Node(
         package="quadruped_control",
         executable="gazebo_control_publisher",
-        output="screen"
+        output="screen",
+        condition=IfCondition(PythonExpression(["'", gait, "' == 'sine'"]))
+    )
+
+    bezier_trot_publisher = Node(
+        package="quadruped_control",
+        executable="bezier_trot_publisher",
+        output="screen",
+        condition=IfCondition(PythonExpression(["'", gait, "' == 'bezier'"]))
     )
 
     # RViz
@@ -131,6 +146,7 @@ def generate_launch_description():
 
     return LaunchDescription([
         gui_arg,
+        gait_arg,
         gazebo,
         gazebo_headless,
         gazebo_bridge,
@@ -140,5 +156,6 @@ def generate_launch_description():
         joint_state_broadcaster_spawner,
         robot_controller_spawner,
         gazebo_control_publisher,
+        bezier_trot_publisher,
         rviz_node
     ])

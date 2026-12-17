@@ -30,7 +30,8 @@ setup(
         'gazebo_joint_states_modifier = quadruped_control.gazebo_joint_states_modifier:main',
         'gui_to_gazebo_mod = quadruped_control.gui_to_gazebo_mod:main',
         'rviz_joint_state_closer = quadruped_control.rviz_joint_state_closer:main',
-        'rviz_gait_controller = quadruped_control.rviz_gait_controller:main'
+        'rviz_gait_controller = quadruped_control.rviz_gait_controller:main',
+        'bezier_trot_publisher = quadruped_control.bezier_trot_publisher:main'
         ],
     },
 )

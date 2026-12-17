@@ -18,6 +18,9 @@
   <depend>ros2_control</depend>
   <depend>ros2_controllers</depend>
   <depend>ros_gz_sim</depend>
+  <depend>gz_ros2_control</depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>rviz2</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

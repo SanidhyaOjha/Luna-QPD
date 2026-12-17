@@ -10,6 +10,11 @@ find_package(ament_cmake REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
+find_package(gz_ros2_control REQUIRED)
+
+# Let Gazebo find the gz_ros2_control system plugin without manual exports
+get_filename_component(GZ_ROS2_CONTROL_LIB_DIR "${gz_ros2_control_DIR}/../../../lib" ABSOLUTE)
+ament_environment_hooks("${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/${PROJECT_NAME}.dsv.in")
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

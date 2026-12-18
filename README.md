@@ -120,4 +120,3 @@ The gait walks in simulation. On hardware the robot stepped but did not walk ste
 
 - Nitye Gupta ([@Nitye](https://github.com/Nitye))
 - Sanidhya Ojha ([@SanidhyaOjha](https://github.com/SanidhyaOjha))
-- Manashvi Garg ([@Manashvi1205](https://github.com/Manashvi1205))
